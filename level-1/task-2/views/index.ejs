@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - Validated Registration Form</title>
+</head>
+<body style="font-family: 'Segoe UI', Arial, sans-serif; background: #f3f6fb; margin: 0; padding: 32px 16px; color: #1e293b;">
+
+  <div style="max-width: 560px; margin: 0 auto; background: #ffffff; border-radius: 14px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);">
+    <h1 style="margin: 0 0 6px; font-size: 26px; color: #0f172a;">Internship Registration</h1>
+    <p style="margin: 0 0 18px; color: #64748b; font-size: 14px;">
+      Level 1 — Task 2: Inline Styles, Client &amp; Server Validation
+    </p>
+
+    <!-- Link to view temporarily stored submissions -->
+    <div style="margin-bottom: 20px; padding: 10px 14px; background: #eff6ff; border-radius: 8px; font-size: 14px; display: flex; justify-content: space-between; align-items: center;">
+      <span>Stored registrations: <strong><%= count %></strong></span>
+      <a href="/submissions" style="color: #2563eb; text-decoration: none; font-weight: 600;">View All &rarr;</a>
+    </div>
+
+    <!-- Server-side validation error box (shown only if server returns errors) -->
+    <% if (errors && errors.length > 0) { %>
+      <div style="background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 14px;">
+        <strong>Server Validation Errors:</strong>
+        <ul style="margin: 8px 0 0; padding-left: 18px;">
+          <% errors.forEach((error) => { %>
+            <li><%= error %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <!-- Client-side validation error box (controlled by inline JS) -->
+    <div id="clientErrors" style="display: none; background: #fff7ed; border: 1px solid #fed7aa; color: #c2410c; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 14px;"></div>
+
+    <form id="registrationForm" action="/submit" method="POST" novalidate>
+      <div style="margin-bottom: 14px;">
+        <label for="name" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          value="<%= formData.name || '' %>"
+          placeholder="e.g. Satya Nikhil"
+          style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;"
+        >
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="email" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          value="<%= formData.email || '' %>"
+          placeholder="e.g. name@example.com"
+          style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;"
+        >
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-bottom: 14px;">
+        <div style="flex: 1;">
+          <label for="age" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Age (16–100)</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            value="<%= formData.age || '' %>"
+            placeholder="20"
+            style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;"
+          >
+        </div>
+
+        <div style="flex: 1;">
+          <label for="phone" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Phone (10 digits)</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            value="<%= formData.phone || '' %>"
+            placeholder="9876543210"
+            style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;"
+          >
+        </div>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="role" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Preferred Track</label>
+        <select
+          id="role"
+          name="role"
+          style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff;"
+        >
+          <option value="">-- Select a track --</option>
+          <option value="Full Stack Development" <%= formData.role === 'Full Stack Development' ? 'selected' : '' %>>Full Stack Development</option>
+          <option value="Frontend Development" <%= formData.role === 'Frontend Development' ? 'selected' : '' %>>Frontend Development</option>
+          <option value="Backend Development" <%= formData.role === 'Backend Development' ? 'selected' : '' %>>Backend Development</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom: 14px;">
+        <label for="bio" style="display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px;">Short Bio (10–200 chars)</label>
+        <textarea
+          id="bio"
+          name="bio"
+          rows="3"
+          placeholder="Tell us a little about your learning goals..."
+          style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; resize: vertical;"
+        ><%= formData.bio || '' %></textarea>
+        <div id="charCount" style="font-size: 12px; color: #64748b; text-align: right; margin-top: 4px;">0 / 200 characters</div>
+      </div>
+
+      <div style="margin-bottom: 12px; font-size: 14px;">
+        <label style="cursor: pointer;">
+          <input type="checkbox" id="terms" name="terms" <%= formData.terms === 'on' ? 'checked' : '' %>>
+          I agree to follow the internship integrity guidelines.
+        </label>
+      </div>
+
+      <!-- Handy demo toggle to test server-side validation directly -->
+      <div style="margin-bottom: 20px; font-size: 13px; color: #64748b;">
+        <label style="cursor: pointer;">
+          <input type="checkbox" id="bypassClient">
+          Skip client-side JS check (test server-side validation)
+        </label>
+      </div>
+
+      <button
+        type="submit"
+        style="width: 100%; padding: 12px; background: #2563eb; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;"
+      >
+        Submit Registration
+      </button>
+    </form>
+  </div>
+
+  <!-- Inline JavaScript for live interaction and client-side validation -->
+  <script>
+    const form = document.getElementById('registrationForm');
+    const bioInput = document.getElementById('bio');
+    const charCount = document.getElementById('charCount');
+    const clientErrors = document.getElementById('clientErrors');
+    const bypassClient = document.getElementById('bypassClient');
+
+    // Update live character count as the user types
+    function updateCharCount() {
+      const length = bioInput.value.trim().length;
+      charCount.textContent = length + ' / 200 characters';
+      charCount.style.color = (length < 10 || length > 200) ? '#dc2626' : '#16a34a';
+    }
+    bioInput.addEventListener('input', updateCharCount);
+    updateCharCount();
+
+    // Client-side validation on form submit
+    form.addEventListener('submit', function (event) {
+      if (bypassClient.checked) {
+        return; // Let the request go straight to the server to test server validation!
+      }
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const age = Number(document.getElementById('age').value);
+      const phone = document.getElementById('phone').value.trim();
+      const role = document.getElementById('role').value;
+      const bio = bioInput.value.trim();
+      const terms = document.getElementById('terms').checked;
+
+      const errors = [];
+
+      if (name.length < 3) {
+        errors.push('Full name must be at least 3 characters long.');
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errors.push('Please enter a valid email address.');
+      }
+
+      if (!Number.isInteger(age) || age < 16 || age > 100) {
+        errors.push('Age must be a whole number between 16 and 100.');
+      }
+
+      if (!/^\d{10}$/.test(phone)) {
+        errors.push('Phone number must be exactly 10 digits.');
+      }
+
+      if (!role) {
+        errors.push('Please select a preferred internship track.');
+      }
+
+      if (bio.length < 10 || bio.length > 200) {
+        errors.push('Short bio must be between 10 and 200 characters.');
+      }
+
+      if (!terms) {
+        errors.push('You must agree to the internship guidelines.');
+      }
+
+      if (errors.length > 0) {
+        event.preventDefault(); // Stop form from submitting to server
+        clientErrors.style.display = 'block';
+        clientErrors.innerHTML = '<strong>Client Validation Errors:</strong><ul style="margin: 8px 0 0; padding-left: 18px;">'
+          + errors.map(function (err) { return '<li>' + err + '</li>'; }).join('')
+          + '</ul>';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        clientErrors.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

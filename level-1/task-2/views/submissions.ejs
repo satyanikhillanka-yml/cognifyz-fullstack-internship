@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - Stored Submissions</title>
+</head>
+<body style="font-family: 'Segoe UI', Arial, sans-serif; background: #f3f6fb; margin: 0; padding: 32px 16px; color: #1e293b;">
+
+  <div style="max-width: 960px; margin: 0 auto; background: #ffffff; border-radius: 14px; padding: 28px 32px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+      <div>
+        <h1 style="margin: 0 0 4px; font-size: 24px; color: #0f172a;">Stored Registrations</h1>
+        <p style="margin: 0; font-size: 14px; color: #64748b;">
+          Temporary in-memory server storage (<%= submissions.length %> total)
+        </p>
+      </div>
+      <a href="/" style="background: #2563eb; color: #ffffff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600;">
+        + Add Registration
+      </a>
+    </div>
+
+    <% if (submissions.length === 0) { %>
+      <div style="text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: 10px; color: #64748b;">
+        <p style="margin: 0 0 8px; font-size: 16px; font-weight: 600;">No registrations yet.</p>
+        <p style="margin: 0; font-size: 14px;">Submit the form to see validated data stored here.</p>
+      </div>
+    <% } else { %>
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <thead>
+            <tr style="background: #eff6ff; text-align: left; color: #1e3a8a;">
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">#</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Name</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Email</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Age</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Phone</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Track</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Bio</th>
+              <th style="padding: 12px; border-bottom: 2px solid #bfdbfe;">Submitted At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% submissions.forEach((item) => { %>
+              <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 12px;"><%= item.id %></td>
+                <td style="padding: 12px; font-weight: 600;"><%= item.name %></td>
+                <td style="padding: 12px;"><%= item.email %></td>
+                <td style="padding: 12px;"><%= item.age %></td>
+                <td style="padding: 12px;"><%= item.phone %></td>
+                <td style="padding: 12px;"><%= item.role %></td>
+                <td style="padding: 12px; max-width: 220px;"><%= item.bio %></td>
+                <td style="padding: 12px; color: #64748b; white-space: nowrap;"><%= item.submittedAt %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+
+    <p style="margin: 18px 0 0; font-size: 12px; color: #94a3b8;">
+      Note: Data is stored in server memory for Task 2 and resets when the server restarts.
+    </p>
+  </div>
+</body>
+</html>
