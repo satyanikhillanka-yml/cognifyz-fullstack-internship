@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 - Responsive Internship Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body data-scroll-form="<%= shouldScrollToForm ? 'true' : 'false' %>">
+  <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="#top">
+        <span class="brand-mark">CZ</span>
+        <span>Cognifyz Portal</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#tracks">Tracks</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-primary btn-sm px-3 py-2 rounded-pill btn-lift" href="/submissions">
+              Submissions <span class="badge bg-light text-primary ms-1"><%= count %></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero-section">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="hero-pill mb-3">
+            <span class="pulse-dot"></span>
+            <span>Level 2 &mdash; Task 3: Responsive Design &amp; CSS Animations</span>
+          </div>
+          <h1 class="display-4 hero-title mb-3">
+            Launch Your <span class="hero-gradient-text">Full Stack</span> Engineering Journey
+          </h1>
+          <p class="lead hero-subtitle mb-4">
+            A modern, fully responsive internship portal built with Bootstrap 5, custom CSS transitions, keyframe animations, and Express server-side validation.
+          </p>
+          <div class="d-flex flex-wrap gap-3 hero-actions">
+            <a href="#register" class="btn btn-light btn-lg px-4 fw-semibold text-primary btn-lift">Register Now</a>
+            <a href="#tracks" class="btn btn-outline-light btn-lg px-4 fw-semibold btn-lift">Explore Tracks</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="glass-panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="fw-semibold">Live Portal Snapshot</span>
+              <span class="badge bg-success bg-opacity-25 text-white border border-success border-opacity-50">Active</span>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <div class="hero-metric">
+                  <div class="fs-3 fw-bold"><%= count %></div>
+                  <div class="small text-white-50">Stored Entries</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="hero-metric">
+                  <div class="fs-3 fw-bold">3</div>
+                  <div class="small text-white-50">Core Tracks</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="hero-metric">
+                  <div class="fs-3 fw-bold">4</div>
+                  <div class="small text-white-50">Skill Levels</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="hero-metric">
+                  <div class="fs-3 fw-bold">8</div>
+                  <div class="small text-white-50">Guided Tasks</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span>Internship Progress (Task 3 of 5 min)</span>
+                <span class="fw-semibold">60%</span>
+              </div>
+              <div class="progress" style="height: 8px; background: rgba(255,255,255,0.2);">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar" style="width: 60%;" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="tracks" class="section-pad">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal" style="max-width: 640px;">
+        <span class="section-eyebrow">Choose Your Path</span>
+        <h2 class="fw-bold mb-2">Specialized Internship Tracks</h2>
+        <p class="text-secondary mb-0">Pick a track to automatically pre-select it in the registration form below.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="track-card h-100 p-4 d-flex flex-column">
+            <div class="icon-badge bg-primary bg-opacity-10 text-primary mb-3">FS</div>
+            <h3 class="h5 fw-bold mb-2">Full Stack Development</h3>
+            <p class="text-secondary small flex-grow-1">
+              Build end-to-end applications connecting responsive front-end interfaces with Express APIs, EJS rendering, and server-side storage.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-light text-dark border">HTML/CSS</span>
+              <span class="badge bg-light text-dark border">Node.js</span>
+              <span class="badge bg-light text-dark border">Express</span>
+            </div>
+            <button type="button" class="btn btn-outline-primary w-100 btn-lift" data-select-track="Full Stack Development">
+              Select Full Stack
+            </button>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="track-card track-emerald h-100 p-4 d-flex flex-column">
+            <div class="icon-badge bg-success bg-opacity-10 text-success mb-3">FE</div>
+            <h3 class="h5 fw-bold mb-2">Frontend Development</h3>
+            <p class="text-secondary small flex-grow-1">
+              Focus on polished layouts, Bootstrap grid mastery, fluid animations, accessibility, and dynamic DOM interactions across screen sizes.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-light text-dark border">Bootstrap 5</span>
+              <span class="badge bg-light text-dark border">Animations</span>
+              <span class="badge bg-light text-dark border">JavaScript</span>
+            </div>
+            <button type="button" class="btn btn-outline-success w-100 btn-lift" data-select-track="Frontend Development">
+              Select Frontend
+            </button>
+          </div>
+        </div>
+        <div class="col-md-12 col-lg-4 reveal">
+          <div class="track-card track-indigo h-100 p-4 d-flex flex-column">
+            <div class="icon-badge bg-primary-subtle text-primary mb-3">BE</div>
+            <h3 class="h5 fw-bold mb-2">Backend Development</h3>
+            <p class="text-secondary small flex-grow-1">
+              Design clean REST endpoints, enforce strict server-side validation rules, handle middleware, and prepare scalable database layers.
+            </p>
+            <div class="d-flex flex-wrap gap-1 mb-3">
+              <span class="badge bg-light text-dark border">REST API</span>
+              <span class="badge bg-light text-dark border">Validation</span>
+              <span class="badge bg-light text-dark border">EJS</span>
+            </div>
+            <button type="button" class="btn btn-outline-primary w-100 btn-lift" data-select-track="Backend Development">
+              Select Backend
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap" class="section-pad roadmap-section">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <span class="section-eyebrow">Structured Learning</span>
+        <h2 class="fw-bold mb-2">Four-Level Internship Roadmap</h2>
+        <p class="text-secondary mb-0">Step-by-step progression from foundational HTML forms to production-grade server features.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="level-card h-100 p-4">
+            <span class="level-badge bg-success-subtle text-success mb-3">Level 1 &bull; Completed</span>
+            <h3 class="h6 fw-bold">Beginner</h3>
+            <p class="text-secondary small mb-0">HTML forms, Express routing, EJS rendering, inline CSS, and dual-layer validation.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="level-card h-100 p-4 border-primary">
+            <span class="level-badge bg-primary-subtle text-primary mb-3">Level 2 &bull; Active</span>
+            <h3 class="h6 fw-bold">Intermediate</h3>
+            <p class="text-secondary small mb-0">Responsive Bootstrap layouts, CSS transitions &amp; keyframes, password rules, and client routing.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="level-card h-100 p-4">
+            <span class="level-badge bg-warning-subtle text-warning-emphasis mb-3">Level 3 &bull; Upcoming</span>
+            <h3 class="h6 fw-bold">Advanced</h3>
+            <p class="text-secondary small mb-0">RESTful CRUD APIs, front-end fetch integration, database storage, and user authentication.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3 reveal">
+          <div class="level-card h-100 p-4">
+            <span class="level-badge bg-info-subtle text-info-emphasis mb-3">Level 4 &bull; Bonus</span>
+            <h3 class="h6 fw-bold">Expert</h3>
+            <p class="text-secondary small mb-0">External APIs, OAuth concepts, rate limiting, middleware pipelines, queues, and caching.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3 stat-item reveal">
+          <div class="display-6 fw-bold text-info">100%</div>
+          <div class="small text-white-50">Responsive Grid</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item reveal">
+          <div class="display-6 fw-bold text-success">2x</div>
+          <div class="small text-white-50">Validation Layers</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item reveal">
+          <div class="display-6 fw-bold text-warning">4+</div>
+          <div class="small text-white-50">CSS Keyframe Animations</div>
+        </div>
+        <div class="col-6 col-md-3 stat-item reveal">
+          <div class="display-6 fw-bold text-light"><%= count %></div>
+          <div class="small text-white-50">Live Registrations</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="register" class="section-pad">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-10 reveal">
+          <div class="form-shell">
+            <div class="row g-0">
+              <div class="col-lg-4 form-aside p-4 p-lg-5 d-flex flex-column justify-content-between">
+                <div>
+                  <span class="badge bg-light text-primary mb-3">Registration Open</span>
+                  <h2 class="h3 fw-bold mb-3">Reserve Your Internship Spot</h2>
+                  <p class="text-white-50 small mb-4">
+                    Submit your profile below. Every field is checked in your browser first and verified again on the Express server before saving.
+                  </p>
+                  <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                    <li>&#10003; Instant client-side validation</li>
+                    <li>&#10003; Express HTTP 400 server checks</li>
+                    <li>&#10003; Post-Redirect-Get duplicate safety</li>
+                    <li>&#10003; Mobile &amp; tablet friendly layout</li>
+                  </ul>
+                </div>
+                <div class="mt-4 pt-3 border-top border-light border-opacity-25">
+                  <div class="small text-white-50 mb-2">Already submitted?</div>
+                  <a href="/submissions" class="btn btn-light btn-sm fw-semibold text-primary btn-lift">
+                    View <%= count %> Stored Entries &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <div class="col-lg-8 p-4 p-lg-5 bg-white">
+                <% if (errors && errors.length > 0) { %>
+                  <div class="alert alert-danger" role="alert">
+                    <strong>Server Validation Errors:</strong>
+                    <ul class="mb-0 mt-2 ps-3">
+                      <% errors.forEach((error) => { %>
+                        <li><%= error %></li>
+                      <% }) %>
+                    </ul>
+                  </div>
+                <% } %>
+
+                <div id="clientErrors" class="alert alert-warning d-none" role="alert"></div>
+
+                <form id="registrationForm" action="/submit" method="POST" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="name" class="form-label fw-semibold">Full Name</label>
+                      <input type="text" class="form-control" id="name" name="name" value="<%= formData.name || '' %>" placeholder="e.g. Satya Nikhil">
+                    </div>
+                    <div class="col-md-6">
+                      <label for="email" class="form-label fw-semibold">Email Address</label>
+                      <input type="email" class="form-control" id="email" name="email" value="<%= formData.email || '' %>" placeholder="e.g. name@example.com">
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="age" class="form-label fw-semibold">Age (16&ndash;100)</label>
+                      <input type="number" class="form-control" id="age" name="age" value="<%= formData.age || '' %>" placeholder="20">
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="phone" class="form-label fw-semibold">Phone (10 digits)</label>
+                      <input type="tel" class="form-control" id="phone" name="phone" value="<%= formData.phone || '' %>" placeholder="9876543210">
+                    </div>
+                    <div class="col-12">
+                      <label for="role" class="form-label fw-semibold">Preferred Track</label>
+                      <select class="form-select" id="role" name="role">
+                        <option value="">-- Select a track --</option>
+                        <option value="Full Stack Development" <%= formData.role === 'Full Stack Development' ? 'selected' : '' %>>Full Stack Development</option>
+                        <option value="Frontend Development" <%= formData.role === 'Frontend Development' ? 'selected' : '' %>>Frontend Development</option>
+                        <option value="Backend Development" <%= formData.role === 'Backend Development' ? 'selected' : '' %>>Backend Development</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label for="bio" class="form-label fw-semibold">Short Bio (10&ndash;200 chars)</label>
+                      <textarea class="form-control" id="bio" name="bio" rows="3" placeholder="Tell us about your learning goals..."><%= formData.bio || '' %></textarea>
+                      <div id="charCount" class="form-text text-end">0 / 200 characters</div>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms" name="terms" <%= formData.terms === 'on' ? 'checked' : '' %>>
+                        <label class="form-check-label small" for="terms">
+                          I agree to follow the internship integrity guidelines.
+                        </label>
+                      </div>
+                      <div class="form-check mt-1">
+                        <input class="form-check-input" type="checkbox" id="bypassClient">
+                        <label class="form-check-label small text-secondary" for="bypassClient">
+                          Skip client-side JS check (demo server-side validation)
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-12 mt-3">
+                      <button type="submit" class="btn btn-primary btn-lg w-100 fw-semibold btn-lift">
+                        Submit Registration
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-pad roadmap-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 reveal">
+          <div class="text-center mb-4">
+            <span class="section-eyebrow">Quick Answers</span>
+            <h2 class="fw-bold mb-2">Frequently Asked Questions</h2>
+          </div>
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+                  What changed from Level 1 to Task 3?
+                </button>
+              </h3>
+              <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small">
+                  Task 3 upgrades the single-card inline-styled page into a responsive multi-section layout using Bootstrap 5 grid components, an external stylesheet with CSS transitions and keyframe animations, scroll-reveal motion, and a styled submissions dashboard.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                  Does this layout adapt to phones and tablets?
+                </button>
+              </h3>
+              <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small">
+                  Yes. Every section uses responsive Bootstrap breakpoints, collapsible navigation, fluid grids, and custom media queries so it looks clean on mobile, tablet, and desktop screens.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                  Where are submitted registrations stored?
+                </button>
+              </h3>
+              <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body text-secondary small">
+                  Entries are currently kept in temporary in-memory server storage while the Express server runs. Persistent database integration arrives in Level 3.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer py-4">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6 text-center text-md-start">
+          <div class="fw-semibold text-white">Cognifyz Full Stack Development Internship</div>
+          <div class="small text-white-50">Level 2 &mdash; Task 3: Advanced CSS Styling &amp; Responsive Design</div>
+        </div>
+        <div class="col-md-6 text-center text-md-end small d-flex justify-content-center justify-content-md-end gap-3">
+          <a href="#tracks">Tracks</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#register">Register</a>
+          <a href="/submissions">Submissions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3 - Submissions Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-dark" href="/">
+        <span class="brand-mark">CZ</span>
+        <span>Cognifyz Portal</span>
+      </a>
+      <div class="ms-auto d-flex gap-2">
+        <a href="/" class="btn btn-outline-primary btn-sm px-3 rounded-pill btn-lift">&larr; Back to Portal</a>
+        <a href="/#register" class="btn btn-primary btn-sm px-3 rounded-pill btn-lift">+ Add Entry</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="submissions-hero">
+    <div class="container">
+      <h1 class="h2 fw-bold mb-1">Submissions Dashboard</h1>
+      <p class="text-white-50 mb-0">Live view of validated registrations stored in server memory.</p>
+    </div>
+  </header>
+
+  <main class="container py-5 flex-grow-1">
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="summary-card p-3">
+          <div class="small text-secondary">Total Registrations</div>
+          <div class="fs-3 fw-bold text-primary"><%= submissions.length %></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="summary-card p-3">
+          <div class="small text-secondary">Full Stack</div>
+          <div class="fs-3 fw-bold text-dark"><%= trackCounts['Full Stack Development'] || 0 %></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="summary-card p-3">
+          <div class="small text-secondary">Frontend</div>
+          <div class="fs-3 fw-bold text-success"><%= trackCounts['Frontend Development'] || 0 %></div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="summary-card p-3">
+          <div class="small text-secondary">Backend</div>
+          <div class="fs-3 fw-bold text-info"><%= trackCounts['Backend Development'] || 0 %></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+      <div class="card-body p-0">
+        <% if (submissions.length === 0) { %>
+          <div class="text-center py-5 px-3">
+            <h2 class="h5 fw-bold mb-2">No registrations yet</h2>
+            <p class="text-secondary small mb-3">Submit the responsive registration form to see entries appear here.</p>
+            <a href="/#register" class="btn btn-primary px-4 rounded-pill btn-lift">Go to Registration Form</a>
+          </div>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">#</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Age</th>
+                  <th>Phone</th>
+                  <th>Track</th>
+                  <th>Bio</th>
+                  <th class="pe-4">Submitted</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% submissions.forEach((item) => { %>
+                  <tr>
+                    <td class="ps-4 text-secondary"><%= item.id %></td>
+                    <td class="fw-semibold"><%= item.name %></td>
+                    <td><%= item.email %></td>
+                    <td><%= item.age %></td>
+                    <td><%= item.phone %></td>
+                    <td>
+                      <span class="badge rounded-pill <%= item.role === 'Frontend Development' ? 'bg-success-subtle text-success' : item.role === 'Backend Development' ? 'bg-info-subtle text-info-emphasis' : 'bg-primary-subtle text-primary' %>">
+                        <%= item.role %>
+                      </span>
+                    </td>
+                    <td class="small text-secondary" style="max-width: 240px;"><%= item.bio %></td>
+                    <td class="pe-4 small text-secondary text-nowrap"><%= item.submittedAt %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+
+    <p class="small text-secondary mt-3 mb-0">
+      Temporary in-memory storage resets when the server restarts.
+    </p>
+  </main>
+
+  <footer class="site-footer py-3 mt-auto">
+    <div class="container text-center small text-white-50">
+      Cognifyz Full Stack Development Internship &bull; Level 2 &mdash; Task 3
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

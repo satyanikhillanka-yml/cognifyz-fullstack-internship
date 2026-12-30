@@ -7,7 +7,7 @@ This repository contains my step-by-step work for the **Cognifyz Technologies Fu
   - [x] **Task 1:** HTML Structure and Basic Server Interaction (`Node.js`, `Express`, `EJS`)
   - [x] **Task 2:** Inline Styles, Client & Server-Side Validation, Temporary Storage
 - **Level 2 — Intermediate**
-  - [ ] **Task 3:** Advanced CSS Styling and Responsive Design
+  - [x] **Task 3:** Advanced CSS Styling and Responsive Design (`Bootstrap 5`, `CSS Animations`, `Express`, `EJS`)
   - [ ] **Task 4:** Complex Form Validation and Dynamic DOM Manipulation
 - **Level 3 — Advanced**
   - [ ] **Task 5:** RESTful API Integration and Front-End Interaction
